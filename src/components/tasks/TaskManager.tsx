@@ -1,12 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { CourseItem } from "@/components/courses/CourseManager";
 import {
   formatDeadlineLocal,
   isTaskOverdue,
   toDatetimeLocalInputValue,
 } from "@/lib/date";
+import {
+  computeTaskSummary,
+  filterAndSortTasks,
+  type TaskSortOption,
+} from "@/lib/task-filter";
 import type {
   TaskPriorityValue,
   TaskStatusValue,
@@ -79,6 +84,44 @@ export function TaskManager({
   const [editReferenceUrl, setEditReferenceUrl] = useState("");
   const [editDescription, setEditDescription] = useState("");
   const [isUpdating, setIsUpdating] = useState(false);
+
+  const [filterCourseId, setFilterCourseId] = useState("ALL");
+  const [filterStatus, setFilterStatus] = useState<"ALL" | TaskStatusValue>(
+    "ALL"
+  );
+  const [filterPriority, setFilterPriority] = useState<
+    "ALL" | TaskPriorityValue
+  >("ALL");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [sortBy, setSortBy] = useState<TaskSortOption>("DEADLINE_ASC");
+
+  const summary = useMemo(() => computeTaskSummary(tasks), [tasks]);
+
+  const visibleTasks = useMemo(
+    () =>
+      filterAndSortTasks(tasks, {
+        courseId: filterCourseId,
+        status: filterStatus,
+        priority: filterPriority,
+        search: searchQuery,
+        sortBy,
+      }),
+    [tasks, filterCourseId, filterStatus, filterPriority, searchQuery, sortBy]
+  );
+
+  const hasActiveFilter =
+    filterCourseId !== "ALL" ||
+    filterStatus !== "ALL" ||
+    filterPriority !== "ALL" ||
+    searchQuery.trim().length > 0;
+
+  function resetFilters() {
+    setFilterCourseId("ALL");
+    setFilterStatus("ALL");
+    setFilterPriority("ALL");
+    setSearchQuery("");
+    setSortBy("DEADLINE_ASC");
+  }
 
   const selectedCourseId =
     courses.some((c) => c.id === courseId) ? courseId : (courses[0]?.id ?? "");
@@ -230,6 +273,35 @@ export function TaskManager({
         <p className="mt-1 text-sm text-zinc-600">
           Catat tugas baru dengan cepat dan pantau progres hingga selesai.
         </p>
+      </div>
+
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-3">
+          <p className="text-xs font-medium text-zinc-500">Tugas Aktif</p>
+          <p className="mt-1 text-2xl font-bold text-zinc-900">
+            {summary.totalActive}
+          </p>
+        </div>
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-3">
+          <p className="text-xs font-medium text-amber-800">
+            Deadline &le; 24 Jam
+          </p>
+          <p className="mt-1 text-2xl font-bold text-amber-900">
+            {summary.dueWithin24h}
+          </p>
+        </div>
+        <div className="rounded-xl border border-red-200 bg-red-50 p-3">
+          <p className="text-xs font-medium text-red-700">Overdue</p>
+          <p className="mt-1 text-2xl font-bold text-red-800">
+            {summary.overdue}
+          </p>
+        </div>
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3">
+          <p className="text-xs font-medium text-emerald-700">Selesai</p>
+          <p className="mt-1 text-2xl font-bold text-emerald-800">
+            {summary.done}
+          </p>
+        </div>
       </div>
 
       {error && (
@@ -390,14 +462,93 @@ export function TaskManager({
         )}
       </form>
 
-      {tasks.length === 0 ? (
+      <div className="mb-4 grid grid-cols-1 gap-2 sm:grid-cols-12">
+        <input
+          type="search"
+          aria-label="Cari tugas berdasarkan judul"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Cari judul tugas..."
+          className="sm:col-span-4 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-blue-500 focus:outline-none"
+        />
+
+        <select
+          aria-label="Filter mata kuliah"
+          value={filterCourseId}
+          onChange={(e) => setFilterCourseId(e.target.value)}
+          className="sm:col-span-3 rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 focus:border-blue-500 focus:outline-none"
+        >
+          <option value="ALL">Semua Mata Kuliah</option>
+          {courses.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.name}
+            </option>
+          ))}
+        </select>
+
+        <select
+          aria-label="Filter status"
+          value={filterStatus}
+          onChange={(e) =>
+            setFilterStatus(e.target.value as "ALL" | TaskStatusValue)
+          }
+          className="sm:col-span-2 rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 focus:border-blue-500 focus:outline-none"
+        >
+          <option value="ALL">Semua Status</option>
+          <option value="TODO">To-Do</option>
+          <option value="IN_PROGRESS">In Progress</option>
+          <option value="DONE">Done</option>
+        </select>
+
+        <select
+          aria-label="Filter prioritas"
+          value={filterPriority}
+          onChange={(e) =>
+            setFilterPriority(e.target.value as "ALL" | TaskPriorityValue)
+          }
+          className="sm:col-span-1 rounded-lg border border-zinc-300 bg-white px-2 py-1.5 text-xs font-medium text-zinc-700 focus:border-blue-500 focus:outline-none"
+        >
+          <option value="ALL">Prioritas</option>
+          <option value="HIGH">High</option>
+          <option value="MEDIUM">Medium</option>
+          <option value="LOW">Low</option>
+        </select>
+
+        <select
+          aria-label="Urutkan tugas"
+          value={sortBy}
+          onChange={(e) => setSortBy(e.target.value as TaskSortOption)}
+          className="sm:col-span-2 rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 focus:border-blue-500 focus:outline-none"
+        >
+          <option value="DEADLINE_ASC">Deadline Terdekat</option>
+          <option value="PRIORITY_DESC">Prioritas Tertinggi</option>
+        </select>
+      </div>
+
+      {hasActiveFilter && (
+        <div className="mb-4 flex items-center justify-between text-xs text-zinc-600">
+          <span>
+            Menampilkan {visibleTasks.length} dari {tasks.length} tugas
+          </span>
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="font-medium text-blue-600 hover:underline"
+          >
+            Reset filter
+          </button>
+        </div>
+      )}
+
+      {visibleTasks.length === 0 ? (
         <div className="rounded-xl border border-dashed border-zinc-300 px-4 py-8 text-center text-sm text-zinc-500">
-          Belum ada tugas tercatat. Gunakan form di atas untuk menambahkan tugas
-          pertama Anda.
+          {tasks.length === 0
+            ? "Belum ada tugas tercatat. Gunakan form di atas untuk menambahkan tugas pertama Anda."
+            : "Tidak ada tugas yang cocok dengan filter saat ini."}
         </div>
       ) : (
         <ul className="space-y-3">
-          {tasks.map((task) => {
+          {visibleTasks.map((task) => {
             const overdue = isTaskOverdue(task.deadline, task.status);
             const isDone = task.status === "DONE";
 
