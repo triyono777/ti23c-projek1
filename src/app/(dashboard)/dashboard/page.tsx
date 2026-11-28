@@ -1,9 +1,10 @@
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { LogoutButton } from "@/components/auth/LogoutButton";
-import { CourseManager } from "@/components/courses/CourseManager";
+import { DashboardWorkspace } from "@/components/dashboard/DashboardWorkspace";
 import { getSessionFromCookies } from "@/lib/auth";
 import { listCoursesByUser } from "@/services/course.service";
+import { listTasksByUser } from "@/services/task.service";
 
 async function DashboardContent() {
   const session = await getSessionFromCookies();
@@ -11,12 +12,29 @@ async function DashboardContent() {
     redirect("/login");
   }
 
-  const courses = await listCoursesByUser(session.userId);
+  const [courses, tasks] = await Promise.all([
+    listCoursesByUser(session.userId),
+    listTasksByUser(session.userId),
+  ]);
+
   const serializedCourses = courses.map((c) => ({
     id: c.id,
     name: c.name,
     color: c.color,
     taskCount: c.taskCount,
+  }));
+
+  const serializedTasks = tasks.map((t) => ({
+    id: t.id,
+    courseId: t.courseId,
+    courseName: t.courseName,
+    courseColor: t.courseColor,
+    title: t.title,
+    description: t.description,
+    referenceUrl: t.referenceUrl,
+    deadline: t.deadline.toISOString(),
+    priority: t.priority,
+    status: t.status,
   }));
 
   return (
@@ -35,15 +53,12 @@ async function DashboardContent() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
-        <CourseManager initialCourses={serializedCourses} />
-
-        <section className="rounded-2xl border border-dashed border-zinc-300 bg-white p-6 text-center">
-          <p className="text-sm text-zinc-600">
-            Modul Manajemen Tugas &amp; Dashboard Tenggat (Fase 3 &amp; 4) akan
-            ditampilkan di sini.
-          </p>
-        </section>
+      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+        <DashboardWorkspace
+          initialCourses={serializedCourses}
+          initialTasks={serializedTasks}
+          timezone={session.timezone}
+        />
       </main>
     </div>
   );

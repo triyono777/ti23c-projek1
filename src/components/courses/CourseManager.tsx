@@ -12,10 +12,24 @@ export interface CourseItem {
 
 interface CourseManagerProps {
   initialCourses: CourseItem[];
+  onCoursesChange?: (courses: CourseItem[]) => void;
 }
 
-export function CourseManager({ initialCourses }: CourseManagerProps) {
-  const [courses, setCourses] = useState<CourseItem[]>(initialCourses);
+export function CourseManager({
+  initialCourses,
+  onCoursesChange,
+}: CourseManagerProps) {
+  const [internalCourses, setInternalCourses] =
+    useState<CourseItem[]>(initialCourses);
+  const courses = onCoursesChange ? initialCourses : internalCourses;
+
+  function updateCourses(updater: (prev: CourseItem[]) => CourseItem[]) {
+    if (onCoursesChange) {
+      onCoursesChange(updater(initialCourses));
+    } else {
+      setInternalCourses(updater);
+    }
+  }
   const [name, setName] = useState("");
   const [color, setColor] = useState<string>(COURSE_COLORS[0]);
   const [error, setError] = useState<string | null>(null);
@@ -47,7 +61,7 @@ export function CourseManager({ initialCourses }: CourseManagerProps) {
         return;
       }
 
-      setCourses((prev) =>
+      updateCourses((prev) =>
         [...prev, data.course].sort((a, b) => a.name.localeCompare(b.name))
       );
       setName("");
@@ -83,7 +97,7 @@ export function CourseManager({ initialCourses }: CourseManagerProps) {
         return;
       }
 
-      setCourses((prev) =>
+      updateCourses((prev) =>
         prev
           .map((c) => (c.id === courseId ? data.course : c))
           .sort((a, b) => a.name.localeCompare(b.name))
@@ -125,7 +139,7 @@ export function CourseManager({ initialCourses }: CourseManagerProps) {
         return;
       }
 
-      setCourses((prev) => prev.filter((c) => c.id !== course.id));
+      updateCourses((prev) => prev.filter((c) => c.id !== course.id));
       setPendingDelete(null);
     } catch {
       setError("Terjadi kesalahan jaringan. Coba lagi.");
