@@ -1,13 +1,23 @@
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { LogoutButton } from "@/components/auth/LogoutButton";
+import { CourseManager } from "@/components/courses/CourseManager";
 import { getSessionFromCookies } from "@/lib/auth";
+import { listCoursesByUser } from "@/services/course.service";
 
 async function DashboardContent() {
   const session = await getSessionFromCookies();
   if (!session) {
     redirect("/login");
   }
+
+  const courses = await listCoursesByUser(session.userId);
+  const serializedCourses = courses.map((c) => ({
+    id: c.id,
+    name: c.name,
+    color: c.color,
+    taskCount: c.taskCount,
+  }));
 
   return (
     <div className="min-h-screen bg-zinc-50">
@@ -25,16 +35,15 @@ async function DashboardContent() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-        <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
-          <h2 className="text-xl font-semibold text-zinc-900">
-            Selamat datang, {session.name}
-          </h2>
-          <p className="mt-2 text-sm text-zinc-600">
-            Autentikasi berhasil. Modul Manajemen Mata Kuliah (Fase 2) dan
-            Manajemen Tugas (Fase 3) akan ditampilkan di sini.
+      <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
+        <CourseManager initialCourses={serializedCourses} />
+
+        <section className="rounded-2xl border border-dashed border-zinc-300 bg-white p-6 text-center">
+          <p className="text-sm text-zinc-600">
+            Modul Manajemen Tugas &amp; Dashboard Tenggat (Fase 3 &amp; 4) akan
+            ditampilkan di sini.
           </p>
-        </div>
+        </section>
       </main>
     </div>
   );
