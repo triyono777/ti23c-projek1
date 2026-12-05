@@ -1,26 +1,45 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --sneat-bg: #f4f5fb;
+  --sneat-surface: #ffffff;
+  --sneat-ink: #282947;
+  --sneat-muted: #535a72;
+  --sneat-accent: #4e48c4;
+  --sneat-accent-hover: #3b34a3;
+  --sneat-accent-soft: #eceaff;
+  --sneat-stroke: #e4e5f1;
+  --sneat-shadow: 0 4px 18px rgba(52, 51, 88, 0.05);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--sneat-bg);
+  --color-foreground: var(--sneat-ink);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: var(--sneat-bg);
+  color: var(--sneat-ink);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+:focus-visible {
+  outline: 2px solid #463add;
+  outline-offset: 2px;
+}
+
+.sneat-card {
+  background: var(--sneat-surface);
+  border: 1px solid var(--sneat-stroke);
+  border-radius: 16px;
+  box-shadow: var(--sneat-shadow);
+}
+
+.sneat-welcome {
+  background: radial-gradient(circle at 88% 15%, #dfdcff, transparent 52%), #fcfbff;
+  border: 1px solid var(--sneat-stroke);
+  border-radius: 16px;
+  box-shadow: var(--sneat-shadow);
 }

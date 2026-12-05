@@ -149,12 +149,15 @@ export function CourseManager({
   }
 
   return (
-    <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+    <section id="mata-kuliah" className="sneat-card p-5 sm:p-6">
       <div className="mb-5">
-        <h2 className="text-lg font-semibold text-zinc-900">
+        <p className="text-[0.72rem] font-bold uppercase tracking-[0.08em] text-[var(--sneat-muted)]">
+          Kategori Akademik
+        </p>
+        <h2 className="mt-1 text-xl font-bold tracking-tight text-[var(--sneat-ink)]">
           Daftar Mata Kuliah
         </h2>
-        <p className="mt-1 text-sm text-zinc-600">
+        <p className="mt-1 text-sm text-[var(--sneat-muted)]">
           Kelompokkan tugas Anda berdasarkan mata kuliah dengan label warna.
         </p>
       </div>
@@ -205,7 +208,7 @@ export function CourseManager({
 
       <form
         onSubmit={handleCreate}
-        className="mb-6 flex flex-col gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4 sm:flex-row sm:items-end"
+        className="mb-6 flex flex-col gap-3 rounded-xl border border-[var(--sneat-stroke)] bg-[#f8f8fc] p-4 sm:flex-row sm:items-end"
       >
         <div className="flex-1">
           <label
@@ -249,7 +252,7 @@ export function CourseManager({
         <button
           type="submit"
           disabled={isCreating}
-          className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700 disabled:opacity-60"
+          className="rounded-[10px] bg-[var(--sneat-accent)] px-4 py-2 text-sm font-bold text-white transition hover:bg-[var(--sneat-accent-hover)] disabled:opacity-60"
         >
           {isCreating ? "Menyimpan..." : "Tambah"}
         </button>
@@ -296,7 +299,7 @@ export function CourseManager({
                       type="button"
                       onClick={() => handleUpdate(course.id)}
                       disabled={isUpdating}
-                      className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-700 disabled:opacity-60"
+                      className="rounded-[10px] bg-[var(--sneat-accent)] px-3 py-1.5 text-xs font-bold text-white hover:bg-[var(--sneat-accent-hover)] disabled:opacity-60"
                     >
                       Simpan
                     </button>
@@ -319,7 +322,7 @@ export function CourseManager({
                     <span className="text-sm font-medium text-zinc-900">
                       {course.name}
                     </span>
-                    <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-xs text-zinc-600">
+                    <span className="rounded-full bg-[var(--sneat-accent-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--sneat-accent)]">
                       {course.taskCount} tugas
                     </span>
                   </div>

@@ -59,7 +59,7 @@ export function NotificationBell({
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label="Notifikasi pengingat"
-        className="relative rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
+        className="relative rounded-[10px] border border-[var(--sneat-stroke)] bg-white px-3.5 py-1.5 text-sm font-semibold text-[var(--sneat-ink)] transition hover:bg-[var(--sneat-accent-soft)]/50 hover:text-[var(--sneat-accent)]"
       >
         Notifikasi
         {unreadCount > 0 && (
@@ -70,7 +70,7 @@ export function NotificationBell({
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 z-20 mt-2 w-80 rounded-xl border border-zinc-200 bg-white p-3 shadow-lg sm:w-96">
+        <div className="sneat-card absolute right-0 z-20 mt-2 w-80 p-3.5 shadow-lg sm:w-96">
           <div className="mb-2 flex items-center justify-between border-b border-zinc-100 pb-2">
             <span className="text-sm font-semibold text-zinc-900">
               Pengingat Tugas
@@ -79,7 +79,7 @@ export function NotificationBell({
               <button
                 type="button"
                 onClick={markAllAsRead}
-                className="text-xs font-medium text-blue-600 hover:underline"
+                className="text-xs font-semibold text-[var(--sneat-accent)] hover:underline"
               >
                 Tandai semua dibaca
               </button>
@@ -96,9 +96,9 @@ export function NotificationBell({
                 <li
                   key={item.id}
                   className={`rounded-lg border p-2.5 text-xs ${
-                    item.isRead
-                      ? "border-zinc-100 bg-white text-zinc-600"
-                      : "border-blue-100 bg-blue-50/60 text-zinc-900"
+                      item.isRead
+                        ? "border-[var(--sneat-stroke)] bg-white text-[var(--sneat-muted)]"
+                        : "border-[#d8d5fe] bg-[var(--sneat-accent-soft)]/60 text-[var(--sneat-ink)]"
                   }`}
                 >
                   <p>{item.message}</p>
@@ -108,7 +108,7 @@ export function NotificationBell({
                       <button
                         type="button"
                         onClick={() => markAsRead(item.id)}
-                        className="font-medium text-blue-600 hover:underline"
+                        className="font-semibold text-[var(--sneat-accent)] hover:underline"
                       >
                         Tandai dibaca
                       </button>

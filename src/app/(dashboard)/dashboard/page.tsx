@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { SneatShell } from "@/components/dashboard/SneatShell";
 import { LogoutButton } from "@/components/auth/LogoutButton";
 import { DashboardWorkspace } from "@/components/dashboard/DashboardWorkspace";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
@@ -50,35 +51,59 @@ async function DashboardContent() {
   }));
 
   return (
-    <div className="min-h-screen bg-zinc-50">
-      <header className="border-b border-zinc-200 bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div>
-            <h1 className="text-lg font-semibold text-zinc-900">
-              Student Task Manager
-            </h1>
-            <p className="text-xs text-zinc-500">
-              {session.name} ({session.email})
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <NotificationBell
-              initialNotifications={serializedNotifications}
-              timezone={session.timezone}
-            />
-            <LogoutButton />
-          </div>
+    <SneatShell
+      userName={session.name}
+      userEmail={session.email}
+      headerActions={
+        <>
+          <NotificationBell
+            initialNotifications={serializedNotifications}
+            timezone={session.timezone}
+          />
+          <LogoutButton />
+        </>
+      }
+    >
+      <section
+        id="ringkasan"
+        aria-labelledby="dashboard-welcome-title"
+        className="sneat-welcome p-5 sm:p-7"
+      >
+        <p className="text-[0.72rem] font-bold uppercase tracking-[0.08em] text-[var(--sneat-muted)]">
+          Ringkasan Perkuliahan
+        </p>
+        <h1
+          id="dashboard-welcome-title"
+          className="mt-1.5 text-2xl font-extrabold tracking-tight text-[var(--sneat-ink)] sm:text-3xl"
+        >
+          Selamat datang, {session.name}
+        </h1>
+        <p className="mt-1.5 max-w-2xl text-sm text-[var(--sneat-muted)]">
+          Pantau tenggat tugas, atur prioritas mata kuliah, dan selesaikan
+          pekerjaan tepat waktu dalam satu ruang kerja.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2.5">
+          <a
+            href="#tugas"
+            className="inline-flex items-center rounded-[10px] bg-[var(--sneat-accent)] px-4 py-2 text-sm font-bold text-white transition hover:bg-[var(--sneat-accent-hover)]"
+          >
+            Kelola Tugas
+          </a>
+          <a
+            href="#mata-kuliah"
+            className="inline-flex items-center rounded-[10px] border border-[var(--sneat-stroke)] bg-white px-4 py-2 text-sm font-semibold text-[var(--sneat-ink)] transition hover:bg-[var(--sneat-accent-soft)]/50"
+          >
+            Atur Mata Kuliah
+          </a>
         </div>
-      </header>
+      </section>
 
-      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-        <DashboardWorkspace
-          initialCourses={serializedCourses}
-          initialTasks={serializedTasks}
-          timezone={session.timezone}
-        />
-      </main>
-    </div>
+      <DashboardWorkspace
+        initialCourses={serializedCourses}
+        initialTasks={serializedTasks}
+        timezone={session.timezone}
+      />
+    </SneatShell>
   );
 }
 
@@ -86,7 +111,7 @@ export default function DashboardPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-zinc-50 text-sm text-zinc-500">
+        <div className="flex min-h-screen items-center justify-center bg-[var(--sneat-bg)] text-sm font-medium text-[var(--sneat-muted)]">
           Memuat dashboard...
         </div>
       }
