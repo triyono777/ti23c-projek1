@@ -7,7 +7,7 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
+  provider = "sqlite"
 }
 
 enum Priority {
@@ -58,8 +58,8 @@ model Task {
   userId       String     @map("user_id")
   courseId     String     @map("course_id")
   title        String
-  description  String?    @db.Text
-  referenceUrl String?    @map("reference_url") @db.Text
+  description  String?
+  referenceUrl String?    @map("reference_url")
   deadline     DateTime
   priority     Priority   @default(MEDIUM)
   status       TaskStatus @default(TODO)
