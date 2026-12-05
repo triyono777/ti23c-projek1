@@ -118,14 +118,14 @@ export function RegisterForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full rounded-[10px] bg-[var(--sneat-accent)] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[var(--sneat-accent-hover)] disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full rounded-lg bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isSubmitting ? "Mendaftar..." : "Daftar"}
       </button>
 
       <p className="text-center text-sm text-zinc-600">
         Sudah punya akun?{" "}
-        <Link href="/login" className="font-semibold text-[var(--sneat-accent)] hover:underline">
+        <Link href="/login" className="font-semibold text-[var(--accent-primary)] hover:underline">
           Masuk di sini
         </Link>
       </p>

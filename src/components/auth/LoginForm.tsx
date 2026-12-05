@@ -92,7 +92,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full rounded-[10px] bg-[var(--sneat-accent)] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[var(--sneat-accent-hover)] disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full rounded-lg bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isSubmitting ? "Memproses..." : "Masuk"}
       </button>
@@ -101,7 +101,7 @@ export function LoginForm() {
         Belum punya akun?{" "}
         <Link
           href="/register"
-          className="font-semibold text-[var(--sneat-accent)] hover:underline"
+          className="font-semibold text-[var(--accent-primary)] hover:underline"
         >
           Daftar sekarang
         </Link>

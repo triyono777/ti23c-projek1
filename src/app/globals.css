@@ -1,45 +1,46 @@
 @import "tailwindcss";
 
 :root {
-  --sneat-bg: #f4f5fb;
-  --sneat-surface: #ffffff;
-  --sneat-ink: #282947;
-  --sneat-muted: #535a72;
-  --sneat-accent: #4e48c4;
-  --sneat-accent-hover: #3b34a3;
-  --sneat-accent-soft: #eceaff;
-  --sneat-stroke: #e4e5f1;
-  --sneat-shadow: 0 4px 18px rgba(52, 51, 88, 0.05);
+  --bg-canvas: #f5f6fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8f9fc;
+  --ink-primary: #1e2235;
+  --ink-muted: #5a607a;
+  --border-subtle: #e5e7f0;
+  --accent-primary: #4e48c4;
+  --accent-hover: #3f39ad;
+  --accent-soft: #eeedfb;
+  --shadow-card: 0 1px 3px rgba(30, 34, 53, 0.04), 0 8px 24px rgba(30, 34, 53, 0.04);
 }
 
 @theme inline {
-  --color-background: var(--sneat-bg);
-  --color-foreground: var(--sneat-ink);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--ink-primary);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
 
 body {
-  background: var(--sneat-bg);
-  color: var(--sneat-ink);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 :focus-visible {
-  outline: 2px solid #463add;
+  outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
 }
 
-.sneat-card {
-  background: var(--sneat-surface);
-  border: 1px solid var(--sneat-stroke);
-  border-radius: 16px;
-  box-shadow: var(--sneat-shadow);
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
-.sneat-welcome {
-  background: radial-gradient(circle at 88% 15%, #dfdcff, transparent 52%), #fcfbff;
-  border: 1px solid var(--sneat-stroke);
-  border-radius: 16px;
-  box-shadow: var(--sneat-shadow);
+.surface-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
 }

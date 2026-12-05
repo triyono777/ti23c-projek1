@@ -67,33 +67,31 @@ async function DashboardContent() {
       <section
         id="ringkasan"
         aria-labelledby="dashboard-welcome-title"
-        className="sneat-welcome p-5 sm:p-7"
+        className="flex flex-wrap items-end justify-between gap-4 px-1"
       >
-        <p className="text-[0.72rem] font-bold uppercase tracking-[0.08em] text-[var(--sneat-muted)]">
-          Ringkasan Perkuliahan
-        </p>
-        <h1
-          id="dashboard-welcome-title"
-          className="mt-1.5 text-2xl font-extrabold tracking-tight text-[var(--sneat-ink)] sm:text-3xl"
-        >
-          Selamat datang, {session.name}
-        </h1>
-        <p className="mt-1.5 max-w-2xl text-sm text-[var(--sneat-muted)]">
-          Pantau tenggat tugas, atur prioritas mata kuliah, dan selesaikan
-          pekerjaan tepat waktu dalam satu ruang kerja.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-2.5">
+        <div>
+          <h1
+            id="dashboard-welcome-title"
+            className="text-2xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-[1.75rem]"
+          >
+            Halo, {session.name}
+          </h1>
+          <p className="mt-1 text-sm text-[var(--ink-muted)]">
+            Pantau tenggat terdekat dan selesaikan tugas perkuliahan Anda.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
           <a
             href="#tugas"
-            className="inline-flex items-center rounded-[10px] bg-[var(--sneat-accent)] px-4 py-2 text-sm font-bold text-white transition hover:bg-[var(--sneat-accent-hover)]"
+            className="inline-flex items-center rounded-lg bg-[var(--accent-primary)] px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-[var(--accent-hover)]"
           >
-            Kelola Tugas
+            Kelola tugas
           </a>
           <a
             href="#mata-kuliah"
-            className="inline-flex items-center rounded-[10px] border border-[var(--sneat-stroke)] bg-white px-4 py-2 text-sm font-semibold text-[var(--sneat-ink)] transition hover:bg-[var(--sneat-accent-soft)]/50"
+            className="inline-flex items-center rounded-lg border border-[var(--border-subtle)] bg-white px-3.5 py-2 text-sm font-medium text-[var(--ink-primary)] transition hover:bg-[var(--bg-subtle)]"
           >
-            Atur Mata Kuliah
+            Mata kuliah
           </a>
         </div>
       </section>
@@ -111,7 +109,7 @@ export default function DashboardPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[var(--sneat-bg)] text-sm font-medium text-[var(--sneat-muted)]">
+        <div className="flex min-h-screen items-center justify-center bg-[var(--bg-canvas)] text-sm font-medium text-[var(--ink-muted)]">
           Memuat dashboard...
         </div>
       }

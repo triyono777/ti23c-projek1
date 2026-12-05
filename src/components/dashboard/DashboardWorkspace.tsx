@@ -31,7 +31,7 @@ export function DashboardWorkspace({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
       <TaskManager
         courses={courses}
         initialTasks={initialTasks}

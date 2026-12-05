@@ -149,16 +149,13 @@ export function CourseManager({
   }
 
   return (
-    <section id="mata-kuliah" className="sneat-card p-5 sm:p-6">
-      <div className="mb-5">
-        <p className="text-[0.72rem] font-bold uppercase tracking-[0.08em] text-[var(--sneat-muted)]">
-          Kategori Akademik
-        </p>
-        <h2 className="mt-1 text-xl font-bold tracking-tight text-[var(--sneat-ink)]">
-          Daftar Mata Kuliah
+    <section id="mata-kuliah" className="surface-card p-5 sm:p-6">
+      <div className="mb-4">
+        <h2 className="text-lg font-bold tracking-tight text-[var(--ink-primary)]">
+          Mata Kuliah
         </h2>
-        <p className="mt-1 text-sm text-[var(--sneat-muted)]">
-          Kelompokkan tugas Anda berdasarkan mata kuliah dengan label warna.
+        <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
+          Kelompokkan tugas dengan label warna.
         </p>
       </div>
 
@@ -208,7 +205,7 @@ export function CourseManager({
 
       <form
         onSubmit={handleCreate}
-        className="mb-6 flex flex-col gap-3 rounded-xl border border-[var(--sneat-stroke)] bg-[#f8f8fc] p-4 sm:flex-row sm:items-end"
+        className="mb-5 space-y-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4"
       >
         <div className="flex-1">
           <label
@@ -252,9 +249,9 @@ export function CourseManager({
         <button
           type="submit"
           disabled={isCreating}
-          className="rounded-[10px] bg-[var(--sneat-accent)] px-4 py-2 text-sm font-bold text-white transition hover:bg-[var(--sneat-accent-hover)] disabled:opacity-60"
+          className="w-full rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[var(--accent-hover)] disabled:opacity-60"
         >
-          {isCreating ? "Menyimpan..." : "Tambah"}
+          {isCreating ? "Menyimpan..." : "Tambah mata kuliah"}
         </button>
       </form>
 
@@ -299,7 +296,7 @@ export function CourseManager({
                       type="button"
                       onClick={() => handleUpdate(course.id)}
                       disabled={isUpdating}
-                      className="rounded-[10px] bg-[var(--sneat-accent)] px-3 py-1.5 text-xs font-bold text-white hover:bg-[var(--sneat-accent-hover)] disabled:opacity-60"
+                      className="rounded-lg bg-[var(--accent-primary)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--accent-hover)] disabled:opacity-60"
                     >
                       Simpan
                     </button>
@@ -322,7 +319,7 @@ export function CourseManager({
                     <span className="text-sm font-medium text-zinc-900">
                       {course.name}
                     </span>
-                    <span className="rounded-full bg-[var(--sneat-accent-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--sneat-accent)]">
+                    <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-[var(--accent-primary)]">
                       {course.taskCount} tugas
                     </span>
                   </div>

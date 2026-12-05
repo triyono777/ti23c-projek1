@@ -267,64 +267,63 @@ export function TaskManager({
   }
 
   return (
-    <section id="tugas" className="sneat-card p-5 sm:p-6">
-      <div className="mb-5">
-        <p className="text-[0.72rem] font-bold uppercase tracking-[0.08em] text-[var(--sneat-muted)]">
-          Manajemen Tugas
-        </p>
-        <h2 className="mt-1 text-xl font-bold tracking-tight text-[var(--sneat-ink)]">
-          Daftar Tugas
-        </h2>
-        <p className="mt-1 text-sm text-[var(--sneat-muted)]">
-          Catat tugas baru dengan cepat dan pantau progres hingga selesai.
-        </p>
+    <section id="tugas" className="surface-card p-5 sm:p-6">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-lg font-bold tracking-tight text-[var(--ink-primary)]">
+            Daftar Tugas
+          </h2>
+          <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
+            Catat tugas baru dan pantau progres hingga selesai.
+          </p>
+        </div>
       </div>
 
-      <div className="mb-6 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
-        <article className="sneat-card p-4">
-          <span className="inline-grid h-9 w-9 place-items-center rounded-xl bg-[var(--sneat-accent-soft)] text-xs font-extrabold text-[var(--sneat-accent)]">
-            01
-          </span>
-          <p className="mt-3 text-xs font-medium text-[var(--sneat-muted)]">
-            Tugas Aktif
-          </p>
-          <strong className="mt-0.5 block text-2xl font-extrabold tracking-tight text-[var(--sneat-ink)]">
+      <div className="mb-6 grid grid-cols-2 divide-y divide-[var(--border-subtle)] overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+        <div className="p-3.5 sm:p-4">
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-[var(--accent-primary)]" />
+            <p className="text-xs font-medium text-[var(--ink-muted)]">
+              Tugas aktif
+            </p>
+          </div>
+          <p className="mt-1.5 text-2xl font-bold tabular-nums tracking-tight text-[var(--ink-primary)]">
             {summary.totalActive}
-          </strong>
-        </article>
-        <article className="sneat-card p-4">
-          <span className="inline-grid h-9 w-9 place-items-center rounded-xl bg-[#fff0dd] text-xs font-extrabold text-[#82480c]">
-            02
-          </span>
-          <p className="mt-3 text-xs font-medium text-[var(--sneat-muted)]">
-            Deadline &le; 24 Jam
           </p>
-          <strong className="mt-0.5 block text-2xl font-extrabold tracking-tight text-[#82480c]">
+        </div>
+        <div className="p-3.5 sm:p-4">
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-amber-500" />
+            <p className="text-xs font-medium text-[var(--ink-muted)]">
+              Deadline &le; 24 jam
+            </p>
+          </div>
+          <p className="mt-1.5 text-2xl font-bold tabular-nums tracking-tight text-amber-700">
             {summary.dueWithin24h}
-          </strong>
-        </article>
-        <article className="sneat-card p-4">
-          <span className="inline-grid h-9 w-9 place-items-center rounded-xl bg-[#ffe5e7] text-xs font-extrabold text-[#b42318]">
-            03
-          </span>
-          <p className="mt-3 text-xs font-medium text-[var(--sneat-muted)]">
-            Overdue
           </p>
-          <strong className="mt-0.5 block text-2xl font-extrabold tracking-tight text-[#b42318]">
+        </div>
+        <div className="p-3.5 sm:p-4">
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-red-500" />
+            <p className="text-xs font-medium text-[var(--ink-muted)]">
+              Overdue
+            </p>
+          </div>
+          <p className="mt-1.5 text-2xl font-bold tabular-nums tracking-tight text-red-700">
             {summary.overdue}
-          </strong>
-        </article>
-        <article className="sneat-card p-4">
-          <span className="inline-grid h-9 w-9 place-items-center rounded-xl bg-[#e5f6ed] text-xs font-extrabold text-[#176141]">
-            04
-          </span>
-          <p className="mt-3 text-xs font-medium text-[var(--sneat-muted)]">
-            Selesai
           </p>
-          <strong className="mt-0.5 block text-2xl font-extrabold tracking-tight text-[#176141]">
+        </div>
+        <div className="p-3.5 sm:p-4">
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            <p className="text-xs font-medium text-[var(--ink-muted)]">
+              Selesai
+            </p>
+          </div>
+          <p className="mt-1.5 text-2xl font-bold tabular-nums tracking-tight text-emerald-700">
             {summary.done}
-          </strong>
-        </article>
+          </p>
+        </div>
       </div>
 
       {error && (
@@ -338,7 +337,7 @@ export function TaskManager({
 
       <form
         onSubmit={handleCreate}
-        className="mb-6 space-y-3 rounded-xl border border-[var(--sneat-stroke)] bg-[#f8f8fc] p-4"
+        className="mb-6 space-y-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4"
       >
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
           <div className="sm:col-span-5">
@@ -409,7 +408,7 @@ export function TaskManager({
           <button
             type="button"
             onClick={() => setShowOptional((prev) => !prev)}
-            className="text-xs font-semibold text-[var(--sneat-accent)] hover:underline"
+            className="text-xs font-semibold text-[var(--accent-primary)] hover:underline"
           >
             {showOptional
               ? "Sembunyikan detail opsional"
@@ -419,9 +418,9 @@ export function TaskManager({
           <button
             type="submit"
             disabled={isCreating || courses.length === 0}
-            className="rounded-[10px] bg-[var(--sneat-accent)] px-4 py-2 text-sm font-bold text-white transition hover:bg-[var(--sneat-accent-hover)] disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isCreating ? "Menyimpan..." : "Tambah Tugas"}
+            {isCreating ? "Menyimpan..." : "Tambah tugas"}
           </button>
         </div>
 
@@ -556,7 +555,7 @@ export function TaskManager({
           <button
             type="button"
             onClick={resetFilters}
-            className="font-semibold text-[var(--sneat-accent)] hover:underline"
+            className="font-semibold text-[var(--accent-primary)] hover:underline"
           >
             Reset filter
           </button>
