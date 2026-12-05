@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Hero3DPreview } from "@/components/landing/Hero3DPreview";
+import BlurText from "@/components/reactbits/BlurText";
+import Particles from "@/components/reactbits/Particles";
 
 const WORKFLOW_STEPS = [
   {
@@ -84,11 +86,23 @@ export function LandingParallax() {
       onPointerMove={handlePointerMove}
       className="relative overflow-x-clip bg-[var(--bg-canvas)]"
     >
-      {/* Parallax background depth layers */}
+      {/* Parallax & React Bits Particles background */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 overflow-hidden"
       >
+        <Particles
+          particleCount={65}
+          particleSpread={10}
+          speed={0.08}
+          particleColors={["#4e48c4", "#818cf8", "#0ea5e9"]}
+          moveParticlesOnHover={!reducedMotion}
+          particleHoverFactor={0.8}
+          alphaParticles
+          particleBaseSize={65}
+          connections={false}
+          className="h-full w-full opacity-55"
+        />
         <div
           style={{ transform: orb1Transform }}
           className="absolute -left-24 top-12 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(78,72,196,0.16),transparent_70%)] blur-2xl transition-transform duration-200 ease-out"
@@ -111,7 +125,14 @@ export function LandingParallax() {
             </span>
 
             <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[var(--ink-primary)] sm:text-5xl sm:leading-[1.12]">
-              Kelola Tugas Perkuliahan Tanpa Terlewat Deadline
+              <BlurText
+                text="Kelola Tugas Perkuliahan Tanpa Terlewat Deadline"
+                animateBy="words"
+                direction="bottom"
+                delay={60}
+                trigger="load"
+                className="inline-flex flex-wrap"
+              />
             </h1>
 
             <p className="mt-4 max-w-xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
