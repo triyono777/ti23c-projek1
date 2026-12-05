@@ -44,3 +44,41 @@ body {
   border-radius: 14px;
   box-shadow: var(--shadow-card);
 }
+
+@keyframes float3dSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 36px) rotateX(6deg) rotateY(-10deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 48px) rotateX(8deg) rotateY(-7deg);
+  }
+}
+
+@keyframes float3dAccent {
+  0%, 100% {
+    transform: translate3d(0, 0, 64px);
+  }
+  50% {
+    transform: translate3d(0, -8px, 76px);
+  }
+}
+
+.hero-3d-stage {
+  perspective: 1200px;
+}
+
+.hero-3d-board {
+  transform-style: preserve-3d;
+  animation: float3dSlow 7s ease-in-out infinite;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.hero-3d-layer-front {
+  transform: translateZ(42px);
+}
+
+.hero-3d-layer-badge {
+  transform-style: preserve-3d;
+  animation: float3dAccent 5.5s ease-in-out infinite;
+}
