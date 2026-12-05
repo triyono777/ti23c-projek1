@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import Database from "better-sqlite3";
 import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
 import { PrismaClient } from "@/generated/prisma/client";
@@ -8,14 +11,21 @@ const globalForPrisma = globalThis as unknown as {
 
 function resolveSqliteUrl(): string {
   const envUrl = process.env.DATABASE_URL;
+  if (process.env.VERCEL) {
+    if (envUrl && envUrl.startsWith("file:/tmp/")) {
+      return envUrl;
+    }
+    return `file:${path.join(os.tmpdir(), "student_tasks.db")}`;
+  }
   if (envUrl && envUrl.startsWith("file:")) {
     return envUrl;
   }
-  return "file:/tmp/student_tasks.db";
+  return `file:${path.join(os.tmpdir(), "student_tasks.db")}`;
 }
 
 function ensureSqliteSchema(dbUrl: string): void {
   const filePath = dbUrl.replace(/^file:/, "");
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
   const db = new Database(filePath);
   db.exec(`
     PRAGMA foreign_keys = ON;
